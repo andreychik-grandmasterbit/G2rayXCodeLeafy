@@ -1,0 +1,113 @@
+{
+  "log": {
+    "loglevel": "warning",
+    "access": "none",
+    "error": "/workspaces/G2rayXCodeLeafy/logs/xray.log"
+  },
+  "stats": {},
+  "api": {
+    "tag": "api",
+    "services": [
+      "StatsService"
+    ]
+  },
+  "dns": {
+    "servers": [
+      "1.1.1.1",
+      "8.8.8.8"
+    ],
+    "disableCache": false
+  },
+  "routing": {
+    "rules": [
+      {
+        "inboundTag": [
+          "api"
+        ],
+        "outboundTag": "api",
+        "type": "field"
+      }
+    ]
+  },
+  "policy": {
+    "system": {
+      "statsInboundDownlink": true,
+      "statsInboundUplink": true
+    },
+    "levels": {
+      "0": {
+        "statsUserUplink": true,
+        "statsUserDownlink": true,
+        "bufferSize": 4,
+        "connIdle": 300,
+        "handshake": 4
+      }
+    }
+  },
+  "inbounds": [
+    {
+      "tag": "vless-in",
+      "port": 443,
+      "listen": "0.0.0.0",
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "fbd6a2a4-3b21-4c94-921f-3617f9a8f801",
+            "level": 0,
+            "email": "fbd6a2a4-3b21-4c94-921f-3617f9a8f801"
+          },
+          {
+            "id": "c5f29266-63f5-4bbc-90dc-9eb7cd554b80",
+            "level": 0,
+            "email": "c5f29266-63f5-4bbc-90dc-9eb7cd554b80"
+          },
+          {
+            "id": "29b3191d-ddc9-4de5-aa81-e6135494b20f",
+            "level": 0,
+            "email": "29b3191d-ddc9-4de5-aa81-e6135494b20f"
+          }
+        ],
+        "decryption": "none"
+      },
+      "streamSettings": {
+        "network": "xhttp",
+        "security": "none",
+        "xhttpSettings": {
+          "mode": "packet-up",
+          "path": "/"
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ]
+      }
+    },
+    {
+      "listen": "127.0.0.1",
+      "port": 10085,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1"
+      },
+      "tag": "api"
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "direct",
+      "protocol": "freedom",
+      "settings": {
+        "domainStrategy": "UseIP"
+      }
+    },
+    {
+      "tag": "block",
+      "protocol": "blackhole"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "clients": [
+    {
+      "id": "fbd6a2a4-3b21-4c94-921f-3617f9a8f801",
+      "usage": 0.8326657433062792,
+      "name": "\u043c\u0430\u0440\u0443\u0441\u044f",
+      "limit": 0,
+      "expiry": "",
+      "status": 1,
+      "utls": "chrome"
+    },
+    {
+      "id": "c5f29266-63f5-4bbc-90dc-9eb7cd554b80",
+      "usage": 0.0038898922502994537,
+      "name": "\u043c\u0430\u0440\u0443\u0441\u044f\u0444\u043e\u0440\u0435\u0432\u0435\u0440",
+      "limit": 0,
+      "expiry": "",
+      "status": 1,
+      "utls": "chrome"
+    },
+    {
+      "id": "29b3191d-ddc9-4de5-aa81-e6135494b20f",
+      "usage": 0.0008184127509593964,
+      "name": "\u0436\u0435\u043d\u0430",
+      "limit": 0,
+      "expiry": "",
+      "status": 1,
+      "utls": "chrome"
+    }
+  ],
+  "subClientSubscriptions": {
+    "c5f29266-63f5-4bbc-90dc-9eb7cd554b80": [
+      {
+        "id": "b65ba02c-c8c7-48be-b05e-a0e9ec984fd8",
+        "type": "proxy",
+        "name": "\ud83c\udf43G2Leafy Auto",
+        "ipAddress": "solid-space-potato-77vw6jw6gvp43r6p6-443.app.github.dev"
+      }
+    ]
+  },
+  "settings": {
+    "wakeLock": false,
+    "quotaBalance": 0,
+    "advanced": {
+      "domainStrategy": "UseIP",
+      "deepSniff": true,
+      "sniffHttp": true,
+      "sniffTls": true,
+      "sniffQuic": true,
+      "sniffFakedns": false,
+      "bypassIr": false,
+      "bypassRu": false,
+      "bypassCn": false,
+      "bypassLan": false,
+      "dnsPrimary": "1.1.1.1",
+      "dnsFallback": "8.8.8.8",
+      "dnsCache": true,
+      "mux": false,
+      "muxConcurrency": 8,
+      "tlsFragment": "none",
+      "logLevel": "warning",
+      "accessLog": false
+    }
+  },
+  "telemetry": {
+    "total_down": 878199970,
+    "total_up": 23542673,
+    "uptime_sec": 6939
+  }
+}
